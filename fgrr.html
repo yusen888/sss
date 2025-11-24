@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonic1 — Open Dapp Platform</title>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Roboto',sans-serif;background:#f8faff;color:#0b1e5b;overflow-x:hidden;}
+a{text-decoration:none;color:inherit;}
+h1,h2,h3,h4{font-family:'Montserrat',sans-serif;margin-bottom:16px;}
+h1{font-size:42px;font-weight:900;}
+h2{font-size:32px;font-weight:700;}
+p{font-size:16px;line-height:1.6;color:#0b1e5b;}
+
+/* 导航 */
+.nav-bar{position:fixed;top:0;width:100%;height:72px;background:#ffffff;border-bottom:1px solid #d0e0ff;display:flex;align-items:center;justify-content:space-between;padding:0 32px;z-index:999;}
+.nav-logo{font-size:24px;font-weight:900;color:#0b1e5b;}
+.nav-menu a{margin-left:24px;font-weight:500;color:#0b1e5b;transition:0.3s;}
+.nav-menu a:hover{opacity:0.8;}
+
+/* Hero */
+.hero-section{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;position:relative;}
+.hero-section h1{color:#0b1e5b;}
+.hero-section p{margin-top:16px;max-width:600px;color:#1a2b6e;}
+.hero-input{margin-top:24px;display:flex;gap:12px;flex-wrap:wrap;justify-content:center;}
+.hero-input input{padding:12px 16px;font-size:16px;border:1px solid #d0e0ff;border-radius:8px;width:250px;}
+.hero-input button{padding:12px 24px;font-size:16px;font-weight:700;border:none;border-radius:8px;background:#1a6fff;color:#ffffff;cursor:pointer;transition:0.3s;}
+.hero-input button:hover{background:#0056d6;}
+
+/* Toast */
+.toast{position:fixed;top:20px;left:50%;transform:translateX(-50%);background:#1a6fff;color:#ffffff;padding:14px 24px;border-radius:8px;opacity:0;pointer-events:none;transition:0.3s;z-index:1000;}
+.toast.show{opacity:1;pointer-events:auto;}
+
+/* Token Section */
+.token-section{margin:40px auto;text-align:center;}
+.token-address{display:inline-block;padding:12px 20px;background:#e6f0ff;border-radius:12px;cursor:pointer;font-family:'Roboto Mono',monospace;margin-top:16px;}
+.token-address:hover{background:#cce0ff;}
+
+/* Community buttons */
+.community-grid{display:flex;gap:12px;justify-content:center;margin-bottom:24px;margin-top:8px;}
+.community-btn{padding:10px 20px;background:#1a6fff;color:#ffffff;border:none;border-radius:8px;font-weight:700;cursor:pointer;transition:0.3s;}
+.community-btn:hover{background:#0056d6;}
+
+/* Sections */
+.section{padding:80px 20px;max-width:1000px;margin:0 auto;}
+.section h2{color:#0b1e5b;margin-bottom:16px;}
+.cards-grid{display:flex;flex-wrap:wrap;gap:16px;justify-content:center;}
+.card{background:#e6f0ff;padding:20px;border-radius:12px;flex:1 1 220px;transition:0.3s;cursor:pointer;}
+.card h3{margin-bottom:12px;color:#0b1e5b;}
+.card p{opacity:0.9;color:#1a2b6e;}
+
+/* FAQ */
+.faq-item{margin-bottom:12px;}
+.faq-item h4{cursor:pointer;color:#0b1e5b;}
+.faq-item p{display:none;margin-left:12px;opacity:0.8;}
+
+/* AI Demo Placeholder */
+.ai-demo{margin:40px auto;text-align:center;padding:40px;background:#e6f0ff;border-radius:16px;cursor:pointer;transition:0.3s;}
+.ai-demo:hover{background:#cce0ff;}
+.ai-demo p{font-weight:700;color:#0b1e5b;}
+
+/* Responsive */
+@media(max-width:768px){
+.hero-section h1{font-size:32px;}
+.hero-input input{width:200px;}
+.cards-grid{flex-direction:column;align-items:center;}
+}
+</style>
+</head>
+<body>
+
+<!-- Nav -->
+<header class="nav-bar">
+<div class="nav-logo">Sonic1</div>
+<nav class="nav-menu">
+<a href=" ">About</a >
+<a href="#key-stages">Core</a >
+<a href="#community">Community</a >
+</nav>
+</header>
+
+<!-- Hero -->
+<section class="hero-section">
+<h1>$Sonic1 — Open Dapp Platform</h1>
+<p>让每个人都能在链上创造、发布并盈利。AI驱动的开放式链上应用平台，让 Web3 开发像写条推文一样简单。</p >
+<div class="hero-input">
+<input type="text" id="walletInput" placeholder="输入钱包地址 (0x...)">
+<button id="applyBtn">申请加入白名单</button>
+</div>
+<div class="toast" id="toast">申请成功！</div>
+</section>
+
+<!-- Token + Community Section -->
+<section class="token-section">
+<div style="margin-bottom:8px;font-weight:700;color:#0b1e5b;">点击社群按钮了解更多，加入 Sonic1 社区</div>
+<div class="community-grid">
+<button class="community-btn" onclick="window.open('https://t.me/sonic886','_blank')">Telegram</button>
+<button class="community-btn" onclick="window.open('https://x.com/i/communities/1992050594429956574','_blank')">Twitter X</button>
+<button class="community-btn" onclick="window.open('https://zora.co/@sonic1','_blank')">Zora</button>
+</div>
+
+<h2>$Sonic1 Token</h2>
+<div class="token-address" id="tokenAddress">0x0ad828c8a5984409acc6b52deaa2445e0b5cceaf</div>
+<div class="toast" id="copyToast">复制成功！</div>
+
+<div class="ai-demo" id="aiDemo">
+<p>点击这里模拟 AI 生成 Dapp</p >
+</div>
+</section>
+
+<!-- About Section -->
+<section class="section" id="about">
+<h2>About Sonic1</h2>
+<p>Sonic1 的使命：让每个人都能在链上创造、发布并盈利。愿景：从 Meme 到链上基础设施，构建开放、可持续增长的链上应用生态系统。</p >
+</section>
+
+<!-- Key Stages -->
+<section class="section" id="key-stages">
+<h2>核心能力</h2>
+<div class="cards-grid">
+<div class="card"><h3>全开放开发权限</h3><p>任何用户，无需技术背景，无需代码权限，都可创建 Dapp。</p ></div>
+<div class="card"><h3>AI 无代码开发</h3><p>用自然语言描述需求，系统即可生成完整 Dapp。</p ></div>
+<div class="card"><h3>收益机制</h3><p>Dapp 收入 90% 给创作者，10% 平台维护，50% 收益回购销毁 $Sonic1。</p ></div>
+<div class="card"><h3>代币价值锚定</h3><p>$Sonic1 用于部署、支付、激励、治理，价值随生态增长。</p ></div>
+</div>
+</section>
+
+<!-- FAQ -->
+<section class="section" id="faq">
+<h2>FAQ</h2>
+<div class="faq-item">
+<h4>如何使用 AI 生成 Dapp？</h4>
+<p>输入自然语言描述，即可模拟生成 Dapp。</p >
+</div>
+<div class="faq-item">
+<h4>代币如何锚定价值？</h4>
+<p>$Sonic1 用于支付、激励、治理与回流，随生态增长价值提升。</p >
+</div>
+</section>
+
+<footer>
+<p>© 2024 Sonic1 Foundation · Terms · Privacy · Docs</p >
+</footer>
+
+<script>
+// 白名单申请
+const applyBtn = document.getElementById('applyBtn');
+const walletInput = document.getElementById('walletInput');
+const toast = document.getElementById('toast');
+
+applyBtn.addEventListener('click', ()=>{
+    const wallet = walletInput.value.trim();
+    if(!wallet){alert("请输入钱包地址"); return;}
+    toast.classList.add('show');
+    setTimeout(()=>{toast.classList.remove('show');},2000);
+    walletInput.value = '';
+});
+
+// 复制代币地址
+const tokenAddress = document.getElementById('tokenAddress');
+const copyToast = document.getElementById('copyToast');
+
+tokenAddress.addEventListener('click', ()=>{
+    navigator.clipboard.writeText(tokenAddress.textContent).then(()=>{
+        copyToast.classList.add('show');
+        setTimeout(()=>{copyToast.classList.remove('show');},2000);
+        // 模拟钱包搜索弹窗
+        alert("模拟钱包搜索弹窗");
+    });
+});
+
+// FAQ 折叠
+document.querySelectorAll('.faq-item h4').forEach(item=>{
+    item.addEventListener('click', ()=>{
+        const p = item.nextElementSibling;
+        p.style.display = p.style.display==='block'?'none':'block';
+    });
+});
+
+// AI Demo 模拟
+document.getElementById('aiDemo').addEventListener('click', ()=>{
+    alert("模拟 AI 生成 Dapp 演示");
+});
+</script>
+
+</body>
+</html>
